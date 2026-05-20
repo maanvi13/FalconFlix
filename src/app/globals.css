@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #050505;
+  --color-secondary: #0f0f0f;
+  --color-accent: #e50914;
+  --color-accent-hover: #b80710;
+  --color-accent-glow: rgba(229, 9, 20, 0.4);
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a3a3a3;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+  
+  --animate-fade-in: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-glow: pulse-glow 2s infinite ease-in-out;
+  --animate-marquee: marquee 30s linear infinite;
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(229, 9, 20, 0.3);
+      border-color: rgba(229, 9, 20, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 25px rgba(229, 9, 20, 0.8);
+      border-color: rgba(229, 9, 20, 0.9);
+    }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e50914;
+}
+
+/* Glassmorphism card utility */
+.glass-card {
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-glow:hover {
+  border-color: rgba(229, 9, 20, 0.4);
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.15);
+}
+
+/* Hide scrollbar utility for horizontal scroll list */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Cinematic text scanline & noise overlays */
+.ambient-red-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(229, 9, 20, 0.15) 0%, transparent 60%);
+}
+
+.ambient-spotlight {
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(229, 9, 20, 0.15) 0%, transparent 40%);
+}
+
+/* CSS Ribbon folding effects */
+.ribbon-fold {
+  position: relative;
+}
+.ribbon-fold::before,
+.ribbon-fold::after {
+  content: '';
+  position: absolute;
+  border-style: solid;
+}
